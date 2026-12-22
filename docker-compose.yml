@@ -1,0 +1,20 @@
+
+services:
+  db:
+    image: moyassineba/floradesk-mysql:1.0
+    container_name: floradesk-admin-db
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: floraDesk
+
+    ports:
+      - "3308:3306"
+
+    volumes:
+      - ./database:/projet/database:ro
+      - floradesk_admin_data:/var/lib/mysql
+
+volumes:
+  floradesk_admin_data:
