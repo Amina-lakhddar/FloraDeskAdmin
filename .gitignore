@@ -1,0 +1,23 @@
+
+# Dépendances Node.js
+node_modules/
+
+# Fichiers générés
+src/output.css
+
+# Variables d'environnement
+.env
+.env.*
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichiers éditeur
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
