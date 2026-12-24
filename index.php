@@ -1,7 +1,10 @@
 <?php
 require_once __DIR__. '/config.php';
 require_once __DIR__. '/src/plantes.php';
+require_once __DIR__. '/src/categories.php';
+
 $plantes=getPlantes($pdo);
+$categories = getCategories($pdo);
 ?>
 <!doctype html>
 <html lang="fr">
@@ -311,131 +314,74 @@ $plantes=getPlantes($pdo);
 
 
         <!-- FORMULAIRE PLANTE -->
-        <section id="formulaire-plante" aria-labelledby="titre-formulaire"
-            class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-7">
+        
+<section id="formulaire-plante" class="mt-8 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+    <h2 class="mb-6 text-xl font-bold text-green-900">
+        Ajouter une plante
+    </h2>
 
-            <div class="mb-6">
+    <form action="" method="POST" class="grid gap-5 sm:grid-cols-2">
 
-                <h2 id="titre-formulaire" class="text-2xl font-bold text-slate-900">
-                    Ajouter une plante
-                </h2>
+        <div>
+            <label for="nom" class="mb-2 block text-sm font-medium text-stone-700">
+                Nom
+            </label>
+            <input type="text" id="nom" name="nom" required
+                class="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-green-700">
+        </div>
 
-                <p class="mt-1 text-sm text-slate-600">
-                    Renseignez les informations de la plante.
-                </p>
+        <div>
+            <label for="prix_vente" class="mb-2 block text-sm font-medium text-stone-700">
+                Prix de vente (DH)
+            </label>
+            <input type="number" id="prix_vente" name="prix_vente" step="0.01" min="0.01" required
+                class="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-green-700">
+        </div>
 
-            </div>
+        <div>
+            <label for="stock" class="mb-2 block text-sm font-medium text-stone-700">
+                Stock
+            </label>
+            <input type="number" id="stock" name="stock" min="0" required
+                class="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-green-700">
+        </div>
 
+        <div>
+            <label for="seuil_alerte" class="mb-2 block text-sm font-medium text-stone-700">
+                Seuil d'alerte
+            </label>
+            <input type="number" id="seuil_alerte" name="seuil_alerte" min="0" required
+                class="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-green-700">
+        </div>
 
+        <div class="sm:col-span-2">
+            <label for="id_categorie" class="mb-2 block text-sm font-medium text-stone-700">
+                Catégorie
+            </label>
 
-            <form id="plante-form" class="grid gap-5 sm:grid-cols-2" novalidate>
+            <select id="id_categorie" name="id_categorie" required
+                class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 outline-none focus:border-green-700">
 
-                <!-- NOM -->
-                <div>
-                    <label for="nom-plante" class="mb-1.5 block text-sm font-medium">
-                        Nom de la plante *
-                    </label>
-                    <input id="nom-plante" name="name" type="text" required
-                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3" placeholder="Ex : Menthe Verte">
-                    <span id="error_nom"></span>
-                </div>
+                <option value="">Choisir une catégorie</option>
 
-                <!-- NOM SCIENTIFIQUE -->
-                <div>
-                    <label for="nom-scientifique" class="mb-1.5 block text-sm font-medium">
-                        Nom scientifique
-                    </label>
-                    <input id="nom-scientifique" name="scientificName" type="text"
-                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3"
-                        placeholder="Ex : Mentha spicata">
-                </div>
+                <?php foreach ($categories as $categorie): ?>
+                    <option value="<?= $categorie['id_categorie'] ?>">
+                        <?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>
+                    </option>
+                <?php endforeach; ?>
 
-                <!-- CATEGORIE -->
-                <select id="categorie-plante" name="category" required
-                    class="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3">
+            </select>
+        </div>
 
-                    <option value="" disabled selected>Choisir une catégorie</option>
-                    <option value="Aromatique">Aromatique</option>
-                    <option value="Plante d'intérieur">Plante d'intérieur</option>
-                    <option value="Arbre fruitier">Arbre fruitier</option>
-                    <option value="Succulente">Succulente</option>
-                    <option value="Plante ornementale">Plante ornementale</option>
+        <div class="sm:col-span-2">
+            <button type="submit" name="ajouter"
+                class="rounded-lg bg-green-900 px-6 py-3 font-medium text-white transition hover:bg-green-800">
+                Ajouter la plante
+            </button>
+        </div>
 
-                </select>
-                <span id="message_categorie"></span>
-
-                <!-- EXPOSITION -->
-                <select id="exposition-plante" name="exposition" required
-                    class="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3">
-                    <option value="" disabled selected>Choisir une exposition</option>
-                    <option value="Plein soleil">Plein soleil</option>
-                    <option value="Mi-ombre">Mi-ombre</option>
-                    <option value="Ombre">Ombre</option>
-                </select>
-                <span id="message_exposition"></span>
-
-                <!-- ARROSAGE -->
-                <select id="arrosage-plante" name="watering" required
-                    class="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3">
-                    <option value="" disabled selected>Choisir une fréquence</option>
-                    <option value="Faible">Faible</option>
-                    <option value="Modéré">Modéré</option>
-                    <option value="Fréquent">Fréquent</option>
-                </select>
-                <span id="message_arrosage"></span>
-
-                <!-- QUANTITE -->
-                <div>
-                    <label for="quantite-plante" class="mb-1.5 block text-sm font-medium">
-                        Quantité *
-                    </label>
-                    <input id="quantite-plante" name="quantity" type="number" min="0" step="1" required
-                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3">
-                    <span id="message_quantite"></span>
-                </div>
-
-                <!-- PRIX -->
-                <div>
-                    <label for="prix-plante" class="mb-1.5 block text-sm font-medium">
-                        Prix unitaire (DH) *
-                    </label>
-                    <input id="prix-plante" name="price" type="number" min="0" step="0.01" required
-                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3">
-                    <span id="message_prix"></span>
-                </div>
-
-                <!-- IMAGE -->
-                <div>
-                    <label for="image-plante" class="mb-1.5 block text-sm font-medium">
-                        URL de l'image
-                    </label>
-                    <input id="image-plante" name="image" type="url" placeholder="https://..."
-                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3">
-                    <span id="message_image"></span>
-                </div>
-
-                <!-- BUTTONS -->
-                <div
-                    class="flex flex-col-reverse gap-3 border-t border-stone-100 pt-5 sm:col-span-2 sm:flex-row sm:justify-end">
-
-                    <button id="Annuler_formulaire" type="reset"
-                        class="min-h-11 rounded-lg border border-stone-300 px-5 py-2.5 font-semibold hover:bg-stone-50">
-                        Annuler
-                    </button>
-
-                    <button id="submit-plante" type="submit"
-                        class="min-h-11 rounded-lg bg-green-800 px-5 py-2.5 font-semibold text-white hover:bg-green-900">
-                        Enregistrer
-                    </button>
-
-                </div>
-
-                <p id="form-message" class="text-sm sm:col-span-2" role="status"></p>
-
-            </form>
-
-
-        </section>
+    </form>
+</section>
 
     </main>
 
