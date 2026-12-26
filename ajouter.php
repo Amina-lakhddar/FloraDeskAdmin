@@ -1,21 +1,55 @@
 <?php
-require_once __DIR__. '/config.php';
-require_once __DIR__.'/src/categories.php';
-require_once __DIR__.'/src/validation.php';
-require_once __DIR__.'/src/plantes.php';
-$categories=getCategories($pdo);
+session_start();
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/src/categories.php';
+require_once __DIR__ . '/src/validation.php';
+require_once __DIR__ . '/src/plantes.php';
 
-if($_SERVER["REQUEST_METHOD"]==="POST"){
+$categories = getCategories($pdo);
+$erreurs = [];
+
+$nom = '';
+$prix_vente = '';
+$stock = '';
+$seuil_alerte = '';
+$id_categorie = '';
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
     $nom = trim($_POST["nom"] ?? '');
-    $prix = trim($_POST["prix_vente"] ?? '');
+    $prix_vente = trim($_POST["prix_vente"] ?? '');
     $stock = trim($_POST["stock"] ?? '');
-    $seuil = trim($_POST["seuil"] ?? '');
-    $categorie = trim($_POST["categorie"] ?? '');
+    $seuil_alerte = trim($_POST["seuil_alerte"] ?? '');
+    $id_categorie = trim($_POST["id_categorie"] ?? '');
 
-    $erreurs=valider($nom,$prix,$stock,$seuil,$categorie,$pdo);
+    $erreurs = valider(
+        $nom,
+        $prix_vente,
+        $stock,
+        $seuil_alerte,
+        $id_categorie,
+        $pdo
+    );
 
+    if (empty($erreurs)) {
+
+        addPlante(
+            $pdo,
+            $nom,
+            $prix_vente,
+            $stock,
+            $seuil_alerte,
+            $id_categorie
+        );
+
+        $_SESSION["message"] = "La plante a été ajoutée avec succès.";
+
+        header("Location: index.php");
+        exit;
+    }
 }
 ?>
+
 <!doctype html>
 <html lang="fr">
 
@@ -56,7 +90,7 @@ if($_SERVER["REQUEST_METHOD"]==="POST"){
                     <label for="prix_vente" class="mb-2 block text-sm font-medium text-stone-700">
                         Prix de vente (DH)
                     </label>
-                    <input type="number" id="prix_vente" name="prix" step="0.01" min="0.01" required
+                    <input type="number" id="prix_vente" name="prix_vente" step="0.01" min="0.01" required
                         class="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-green-700">
                 </div>
 
@@ -72,7 +106,7 @@ if($_SERVER["REQUEST_METHOD"]==="POST"){
                     <label for="seuil_alerte" class="mb-2 block text-sm font-medium text-stone-700">
                         Seuil d'alerte
                     </label>
-                    <input type="number" id="seuil_alerte" name="seuil" min="0" required
+                    <input type="number" id="seuil_alerte" name="seuil_alerte" min="0" required
                         class="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-green-700">
                 </div>
 
@@ -81,7 +115,7 @@ if($_SERVER["REQUEST_METHOD"]==="POST"){
                         Catégorie
                     </label>
 
-                    <select id="id_categorie" name="categorie" required
+                    <select id="id_categorie" name="id_categorie" required
                         class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 outline-none focus:border-green-700">
 
                         <option value="">Choisir une catégorie</option>
@@ -103,6 +137,19 @@ if($_SERVER["REQUEST_METHOD"]==="POST"){
                 </div>
 
             </form>
+            <?php if (!empty($erreurs)): ?>
+
+                <div>
+                    <?php foreach ($erreurs as $erreur): ?>
+
+                        <p>
+                            <?= htmlspecialchars($erreur) ?>
+                        </p>
+
+                    <?php endforeach; ?>
+                </div>
+
+            <?php endif; ?>
         </section>
 
     </main>
