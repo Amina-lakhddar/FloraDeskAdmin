@@ -269,6 +269,7 @@ if (isset($_SESSION["message"])) {
                 <th class="p-4">Prix (DH)</th>
                 <th class="p-4">Stock</th>
                 <th class="p-4">Seuil d'alerte</th>
+                <th class="p-4">Modifier</th>
             </tr>
         </thead>
 
@@ -295,6 +296,9 @@ if (isset($_SESSION["message"])) {
 
                     <td class="p-4">
                         <?= htmlspecialchars($plante['seuil_alerte'], ENT_QUOTES, 'UTF-8') ?>
+                    </td>
+                    <td class="p-4">
+                        <a href="modifier.php?id=<?= $plante['id_plante']?>">Modifier</a>
                     </td>
 
                 </tr>
