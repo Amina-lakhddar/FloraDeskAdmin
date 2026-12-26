@@ -17,7 +17,7 @@ function getPlanteById($pdo,$id){
     $sql="SELECT * FROM plante 
     WHERE id_plante= :id";
     $stmt=$pdo->prepare($sql);
-    stmt->execute([
+    $stmt->execute([
         'id'=>$id
     ]);
     return $stmt->fetch();
@@ -46,7 +46,7 @@ function updatePlante($pdo,$id,$nom,$prix_vente,$stock,$seuil_alerte,$id_categor
 
     $stmt=$pdo->prepare($sql);
     return $stmt->execute([
-         'id' => $id,
+         'id' =>$id,
         'nom' => $nom,
         'prix_vente' => $prix_vente,
         'stock' => $stock,
