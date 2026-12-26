@@ -1,9 +1,18 @@
 <?php
+session_start();
 require_once __DIR__. '/config.php';
 require_once __DIR__. '/src/plantes.php';
 require_once __DIR__. '/src/categories.php';
 
 $plantes=getPlantes($pdo);
+
+if (isset($_SESSION["message"])) {
+    echo '<p class="text-green-700 bg-green-100 p-3 rounded-lg">';
+    echo htmlspecialchars($_SESSION["message"]);
+    echo '</p>';
+
+    unset($_SESSION["message"]);
+}
 ?>
 <!doctype html>
 <html lang="fr">
@@ -295,20 +304,6 @@ $plantes=getPlantes($pdo);
     </table>
 
 </div>
-
-
-
-            <div id="pagination" class="flex justify-center gap-4 mt-6">
-
-                <button id="previous" class="px-4 py-2 bg-green-700 text-white rounded-lg">
-                    Previous
-                </button>
-
-                <button id="next" class="px-4 py-2 bg-green-700 text-white rounded-lg">
-                    Next
-                </button>
-
-            </div>
         </section>
 
     </main>
