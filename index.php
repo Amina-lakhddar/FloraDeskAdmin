@@ -4,7 +4,6 @@ require_once __DIR__. '/src/plantes.php';
 require_once __DIR__. '/src/categories.php';
 
 $plantes=getPlantes($pdo);
-$categories = getCategories($pdo);
 ?>
 <!doctype html>
 <html lang="fr">
@@ -311,77 +310,6 @@ $categories = getCategories($pdo);
 
             </div>
         </section>
-
-
-        <!-- FORMULAIRE PLANTE -->
-        
-<section id="formulaire-plante" class="mt-8 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-    <h2 class="mb-6 text-xl font-bold text-green-900">
-        Ajouter une plante
-    </h2>
-
-    <form action="" method="POST" class="grid gap-5 sm:grid-cols-2">
-
-        <div>
-            <label for="nom" class="mb-2 block text-sm font-medium text-stone-700">
-                Nom
-            </label>
-            <input type="text" id="nom" name="nom" required
-                class="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-green-700">
-        </div>
-
-        <div>
-            <label for="prix_vente" class="mb-2 block text-sm font-medium text-stone-700">
-                Prix de vente (DH)
-            </label>
-            <input type="number" id="prix_vente" name="prix_vente" step="0.01" min="0.01" required
-                class="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-green-700">
-        </div>
-
-        <div>
-            <label for="stock" class="mb-2 block text-sm font-medium text-stone-700">
-                Stock
-            </label>
-            <input type="number" id="stock" name="stock" min="0" required
-                class="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-green-700">
-        </div>
-
-        <div>
-            <label for="seuil_alerte" class="mb-2 block text-sm font-medium text-stone-700">
-                Seuil d'alerte
-            </label>
-            <input type="number" id="seuil_alerte" name="seuil_alerte" min="0" required
-                class="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-green-700">
-        </div>
-
-        <div class="sm:col-span-2">
-            <label for="id_categorie" class="mb-2 block text-sm font-medium text-stone-700">
-                Catégorie
-            </label>
-
-            <select id="id_categorie" name="id_categorie" required
-                class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 outline-none focus:border-green-700">
-
-                <option value="">Choisir une catégorie</option>
-
-                <?php foreach ($categories as $categorie): ?>
-                    <option value="<?= $categorie['id_categorie'] ?>">
-                        <?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>
-                    </option>
-                <?php endforeach; ?>
-
-            </select>
-        </div>
-
-        <div class="sm:col-span-2">
-            <button type="submit" name="ajouter"
-                class="rounded-lg bg-green-900 px-6 py-3 font-medium text-white transition hover:bg-green-800">
-                Ajouter la plante
-            </button>
-        </div>
-
-    </form>
-</section>
 
     </main>
 
