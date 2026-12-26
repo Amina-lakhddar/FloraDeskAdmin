@@ -11,15 +11,15 @@
             </a>
 
             <nav aria-label="Navigation principale" class="flex gap-4 text-sm font-medium">
-                <a href="#tableau-de-bord" class="text-green-800 hover:underline">
+                <a href="index.php" class="text-green-800 hover:underline">
                     Tableau de bord
                 </a>
 
-                <a href="#inventaire" class="text-slate-600 hover:text-green-800 hover:underline">
+                <a href="index.php#inventaire" class="text-slate-600 hover:text-green-800 hover:underline">
                     Inventaire
                 </a>
 
-                <a href="#formulaire-plante" class="text-slate-600 hover:text-green-800 hover:underline">
+                <a href="ajouter.php#tableau-de-bord" class="text-slate-600 hover:text-green-800 hover:underline">
                     Ajouter
                 </a>
             </nav>
