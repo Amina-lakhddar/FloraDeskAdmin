@@ -270,6 +270,7 @@ if (isset($_SESSION["message"])) {
                 <th class="p-4">Stock</th>
                 <th class="p-4">Seuil d'alerte</th>
                 <th class="p-4">Modifier</th>
+                <th class="p-4">Supprimer</th>
             </tr>
         </thead>
 
@@ -299,6 +300,12 @@ if (isset($_SESSION["message"])) {
                     </td>
                     <td class="p-4">
                         <a href="modifier.php?id=<?= $plante['id_plante']?>">Modifier</a>
+                    </td>
+                    <td class="p-4">
+                        <form action="supprimer.php" method="POST" onsubmit="return confirm('vous voulez vraiment supprimer?')">
+                            <input type="hidden" value="<?= htmlspecialchars($plante['id_plante'], ENT_QUOTES, 'UTF-8') ?>" name="id_plante"/>
+                            <button type="submit">Supprimer</button>
+                        </form>
                     </td>
 
                 </tr>
