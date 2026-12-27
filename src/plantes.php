@@ -53,4 +53,28 @@ function updatePlante($pdo,$id,$nom,$prix_vente,$stock,$seuil_alerte,$id_categor
         'seuil_alerte' => $seuil_alerte,
         'id_categorie' => $id_categorie
     ]);
+};
+
+// Supprimer une plante
+function supprimerPlante($pdo,$id){
+    try{
+        $pdo->beginTransaction();
+        $sql="DELETE FROM fournir WHERE id_plante=:id";
+        $stmt=$sql->prepare($sql);
+        $stmt->execute(['id'=> $id]);
+
+        $sql="DELETE FROM plante WHERE id_plante=:id";
+        $stmt=$sql->prepare($sql);
+        $stmt->execute(['id' => $id]);
+
+        $pdo->commit();
+
+        return $stmt->rowCount();
+    }catch(PDOException $e){
+        if($pdo->inTransaction()){
+            $pdo->rollBack();
+        }
+
+        throw $e;
+    }
 }
